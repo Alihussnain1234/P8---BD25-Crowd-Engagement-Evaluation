@@ -1,0 +1,14 @@
+flowchart TD
+  Start["Analyst/Admin opens Event Analysis"] --> Filters["Select interval, event name/status and date/category scope"]
+  Filters --> Request["GET /api/v1/analytics/event-comparison"]
+  Request --> Auth["API checks role"]
+  Auth -->|Denied| Denied["Return 401/403"]
+  Auth -->|Allowed| Interval["Validate interval rule VAL-019"]
+  Interval -->|Mixed silently| Reject["Return 400 MIXED_INTERVAL_NOT_ALLOWED"]
+  Interval -->|Single or separated| Query["Query accepted records with matching filters"]
+  Query --> Compare["Calculate descriptive metrics and record counts"]
+  Compare --> Disclaimer["Attach non-causation disclaimer VAL-020"]
+  Disclaimer --> Response["Return chart data, tables, metadata and disclaimer"]
+  Response --> UI["Render comparison with disclaimer visible"]
+  UI --> Export["Optional CSV/report export includes same disclaimer"]
+

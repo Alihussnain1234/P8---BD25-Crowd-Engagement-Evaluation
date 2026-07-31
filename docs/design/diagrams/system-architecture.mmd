@@ -1,0 +1,45 @@
+flowchart LR
+  subgraph Browser["React browser interface"]
+    UI["React + TypeScript + Vite"]
+    Charts["Charts and accessible tables"]
+    Forms["Login, filters, import and admin forms"]
+  end
+
+  subgraph API["FastAPI application/API layer"]
+    Auth["Authentication and RBAC"]
+    Validation["CSV validation service"]
+    Importer["Import service"]
+    Analytics["Analytics service"]
+    Exporter["Export/report service"]
+    Audit["Audit service"]
+  end
+
+  subgraph Data["PostgreSQL persistence layer"]
+    Users["users"]
+    Datasets["datasets"]
+    Records["footfall_records"]
+    Issues["import_issues"]
+    Reports["saved_reports"]
+    Logs["audit_logs"]
+  end
+
+  UI --> Auth
+  Forms --> Validation
+  Forms --> Importer
+  Charts --> Analytics
+  UI --> Exporter
+  UI --> Audit
+
+  Auth --> Users
+  Validation --> Datasets
+  Validation --> Issues
+  Importer --> Datasets
+  Importer --> Records
+  Analytics --> Records
+  Exporter --> Records
+  Exporter --> Reports
+  Audit --> Logs
+  Auth --> Logs
+  Importer --> Logs
+  Exporter --> Logs
+

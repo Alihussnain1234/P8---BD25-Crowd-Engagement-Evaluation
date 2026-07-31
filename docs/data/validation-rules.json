@@ -1,0 +1,182 @@
+[
+  {
+    "rule_id": "VAL-001",
+    "scope": "file_header",
+    "field": null,
+    "severity": "error",
+    "detection_condition": "One or more required source columns is missing.",
+    "user_message": "The file cannot be imported because required columns are missing.",
+    "may_import_record": false
+  },
+  {
+    "rule_id": "VAL-002",
+    "scope": "file_header",
+    "field": null,
+    "severity": "warning",
+    "detection_condition": "Extra columns are present beyond the expected source columns.",
+    "user_message": "The file contains extra columns; they will be preserved in raw data but excluded from standard analytics.",
+    "may_import_record": true
+  },
+  {
+    "rule_id": "VAL-003",
+    "scope": "field",
+    "field": "area",
+    "severity": "error",
+    "detection_condition": "area is blank.",
+    "user_message": "Area is required for every row.",
+    "may_import_record": false
+  },
+  {
+    "rule_id": "VAL-004",
+    "scope": "field",
+    "field": "Interval",
+    "severity": "error",
+    "detection_condition": "Interval is blank or not one of daily, weekly, monthly, dayOfWeek.",
+    "user_message": "Aggregation interval must be daily, weekly, monthly or dayOfWeek.",
+    "may_import_record": false
+  },
+  {
+    "rule_id": "VAL-005",
+    "scope": "field",
+    "field": "Date",
+    "severity": "error",
+    "detection_condition": "Date is blank.",
+    "user_message": "Date or category label is required for every row.",
+    "may_import_record": false
+  },
+  {
+    "rule_id": "VAL-006",
+    "scope": "field",
+    "field": "Date",
+    "severity": "warning",
+    "detection_condition": "Date does not parse as dd/mm/yyyy but is a recognised weekday label.",
+    "user_message": "Date contains a weekday category label and will be stored as a label, not a calendar date.",
+    "may_import_record": true
+  },
+  {
+    "rule_id": "VAL-007",
+    "scope": "field",
+    "field": "Date",
+    "severity": "error",
+    "detection_condition": "Date does not parse as dd/mm/yyyy and is not a recognised category label.",
+    "user_message": "Date must be a valid dd/mm/yyyy date or recognised category label.",
+    "may_import_record": false
+  },
+  {
+    "rule_id": "VAL-008",
+    "scope": "field",
+    "field": "numeric_metric_fields",
+    "severity": "error",
+    "detection_condition": "A required numeric metric is blank.",
+    "user_message": "Footfall metric values are required.",
+    "may_import_record": false
+  },
+  {
+    "rule_id": "VAL-009",
+    "scope": "field",
+    "field": "numeric_metric_fields",
+    "severity": "error",
+    "detection_condition": "A required numeric metric cannot be parsed as a decimal number.",
+    "user_message": "Footfall metric values must be numeric.",
+    "may_import_record": false
+  },
+  {
+    "rule_id": "VAL-010",
+    "scope": "field",
+    "field": "numeric_metric_fields",
+    "severity": "error",
+    "detection_condition": "A numeric metric is less than zero.",
+    "user_message": "Footfall metric values cannot be negative.",
+    "may_import_record": false
+  },
+  {
+    "rule_id": "VAL-011",
+    "scope": "row",
+    "field": "Event Name, Event took place",
+    "severity": "warning",
+    "detection_condition": "Event Name is blank and Event took place is YES.",
+    "user_message": "Event status is YES but the event name is blank.",
+    "may_import_record": true
+  },
+  {
+    "rule_id": "VAL-012",
+    "scope": "row",
+    "field": "Event Name, Event took place",
+    "severity": "warning",
+    "detection_condition": "Event Name is blank and Event took place is blank.",
+    "user_message": "Event name is blank and will be treated as non-event or unspecified-event data.",
+    "may_import_record": true
+  },
+  {
+    "rule_id": "VAL-013",
+    "scope": "field",
+    "field": "Event took place",
+    "severity": "warning",
+    "detection_condition": "Event took place is neither blank nor YES.",
+    "user_message": "Event status is not a recognised value and will be preserved for review.",
+    "may_import_record": true
+  },
+  {
+    "rule_id": "VAL-014",
+    "scope": "row",
+    "field": "Total Footfall, Total Visiting, Total Passing through",
+    "severity": "warning",
+    "detection_condition": "Total Footfall differs from Total Visiting plus Total Passing through by more than 0.05.",
+    "user_message": "Total footfall does not reconcile with visiting plus passing-through values.",
+    "may_import_record": true
+  },
+  {
+    "rule_id": "VAL-015",
+    "scope": "row",
+    "field": "Average Footfall, Average Visiting, Average Passing through",
+    "severity": "warning",
+    "detection_condition": "Average Footfall differs from Average Visiting plus Average Passing through by more than 0.05.",
+    "user_message": "Average footfall does not reconcile with average visiting plus average passing-through values.",
+    "may_import_record": true
+  },
+  {
+    "rule_id": "VAL-016",
+    "scope": "row",
+    "field": "all_source_columns",
+    "severity": "warning",
+    "detection_condition": "The row exactly matches another source row in all source columns.",
+    "user_message": "This row is an exact duplicate of another row and should be reviewed.",
+    "may_import_record": true
+  },
+  {
+    "rule_id": "VAL-017",
+    "scope": "field",
+    "field": "Date",
+    "severity": "warning",
+    "detection_condition": "The same raw Date value appears more than once.",
+    "user_message": "This date value appears more than once; check interval and event context before comparing records.",
+    "may_import_record": true
+  },
+  {
+    "rule_id": "VAL-018",
+    "scope": "field",
+    "field": "numeric_metric_fields",
+    "severity": "warning",
+    "detection_condition": "A numeric metric is outside its interval-specific 1.5 IQR bounds.",
+    "user_message": "This metric is an interval-specific statistical outlier and should be reviewed.",
+    "may_import_record": true
+  },
+  {
+    "rule_id": "VAL-019",
+    "scope": "analytics_request",
+    "field": "Interval",
+    "severity": "error",
+    "detection_condition": "A chart or API request attempts to combine multiple aggregate intervals without explicit separation.",
+    "user_message": "Daily, weekly, monthly and day-of-week aggregates cannot be combined silently.",
+    "may_import_record": false
+  },
+  {
+    "rule_id": "VAL-020",
+    "scope": "event_analysis",
+    "field": "Event Name, Event took place",
+    "severity": "warning",
+    "detection_condition": "Event comparison output is generated.",
+    "user_message": "Event comparisons are descriptive and do not prove causation.",
+    "may_import_record": true
+  }
+]

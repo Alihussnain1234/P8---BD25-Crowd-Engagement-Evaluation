@@ -1,0 +1,95 @@
+erDiagram
+  USERS ||--o{ DATASETS : uploads
+  USERS ||--o{ SAVED_REPORTS : creates
+  USERS ||--o{ AUDIT_LOGS : acts
+  DATASETS ||--o{ FOOTFALL_RECORDS : contains
+  DATASETS ||--o{ IMPORT_ISSUES : has
+  FOOTFALL_RECORDS ||--o{ IMPORT_ISSUES : may_have
+  DATASETS ||--o{ SAVED_REPORTS : referenced_by
+
+  USERS {
+    uuid id PK
+    string email UK
+    string display_name
+    string password_hash
+    string role
+    string status
+    timestamptz last_login_at
+    timestamptz created_at
+    timestamptz updated_at
+  }
+
+  DATASETS {
+    uuid id PK
+    string source_filename
+    string stored_filename
+    string file_sha256
+    uuid uploaded_by_user_id FK
+    string status
+    integer total_rows
+    integer accepted_rows
+    integer warning_rows
+    integer rejected_rows
+    timestamptz imported_at
+    timestamptz deactivated_at
+    timestamptz created_at
+  }
+
+  FOOTFALL_RECORDS {
+    uuid id PK
+    uuid dataset_id FK
+    integer source_row_number
+    integer source_file_line_number
+    jsonb raw_values
+    string area
+    string aggregation_interval
+    string source_date_value
+    date parsed_date
+    string date_label
+    numeric total_footfall
+    numeric average_footfall
+    numeric total_visiting
+    numeric average_visiting
+    numeric total_passing_through
+    numeric average_passing_through
+    string validation_status
+  }
+
+  IMPORT_ISSUES {
+    uuid id PK
+    uuid dataset_id FK
+    uuid footfall_record_id FK
+    integer source_row_number
+    integer source_file_line_number
+    string rule_id
+    string severity
+    string message
+    boolean may_import_record
+    timestamptz created_at
+  }
+
+  AUDIT_LOGS {
+    uuid id PK
+    uuid actor_user_id FK
+    string action
+    string target_type
+    uuid target_id
+    string outcome
+    uuid request_id
+    jsonb details
+    timestamptz created_at
+  }
+
+  SAVED_REPORTS {
+    uuid id PK
+    string title
+    uuid created_by_user_id FK
+    uuid dataset_id FK
+    string report_type
+    string status
+    jsonb filters
+    jsonb metadata
+    string file_sha256
+    timestamptz generated_at
+    timestamptz created_at
+  }

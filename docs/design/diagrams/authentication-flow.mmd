@@ -1,0 +1,22 @@
+sequenceDiagram
+  actor User
+  participant React as React browser
+  participant API as FastAPI auth API
+  participant DB as PostgreSQL
+  participant Audit as Audit service
+
+  User->>React: Enter email and password
+  React->>API: POST /api/v1/auth/login
+  API->>DB: Find active user by email
+  DB-->>API: User and password hash
+  API->>API: Verify password
+  alt Valid credentials
+    API->>Audit: Record auth.login.success
+    API-->>React: 200 current user and session
+    React-->>User: Show role-appropriate app shell
+  else Invalid credentials
+    API->>Audit: Record auth.login.failure
+    API-->>React: 401 safe error message
+    React-->>User: Show generic sign-in error
+  end
+
